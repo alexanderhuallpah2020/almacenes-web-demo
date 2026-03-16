@@ -1,0 +1,89 @@
+<div class="table-card">
+
+  <!-- Toolbar -->
+  <div class="table-card__toolbar">
+    <button class="btn-consultar" (click)="consultar()">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Consultar
+    </button>
+  </div>
+
+  <!-- Table wrapper -->
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>
+            Sucursal
+            <svg class="sort-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </th>
+          <th>F. Emisión</th>
+          <th>F. Proceso</th>
+          <th>Documento</th>
+          <th>Número</th>
+          <th>Correlativo</th>
+          <th>Símbolo</th>
+          <th>Importe</th>
+          <th class="th-reporte">Generar<br>reporte</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (displayedItems().length === 0) {
+          <tr>
+            <td colspan="9" class="empty-row">
+              Haz clic en "Consultar" para cargar los datos
+            </td>
+          </tr>
+        } @else {
+          @for (item of displayedItems(); track $index) {
+            <tr>
+              <td>{{ item.sucursal }}</td>
+              <td>{{ item.fEmision }}</td>
+              <td>{{ item.fProceso }}</td>
+              <td>{{ item.documento }}</td>
+              <td>{{ item.numero }}</td>
+              <td>{{ item.correlativo }}</td>
+              <td>{{ item.simbolo }}</td>
+              <td>{{ item.importe | number: '1.4-4' }}</td>
+              <td class="td-reporte">
+                <button class="btn-xls" (click)="generarReporte(item)" title="Descargar Excel">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="20" height="20" rx="2" fill="#1d6f42"/>
+                    <text x="12" y="15.5" font-size="8" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial">XLS</text>
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination">
+    <span class="pagination__label">Items por página</span>
+    <select class="pagination__select" [value]="pageSize()" (change)="onPageSizeChange($event)">
+      @for (opt of pageSizeOptions; track opt) {
+        <option [value]="opt">{{ opt }}</option>
+      }
+    </select>
+    <span class="pagination__range">{{ rangeLabel() }}</span>
+    <button class="pagination__btn" (click)="prevPage()" [disabled]="currentPage() === 1" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="pagination__btn" (click)="nextPage()" [disabled]="currentPage() === totalPages()" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+</div>

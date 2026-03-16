@@ -1,0 +1,113 @@
+<aside class="sidebar">
+
+  <!-- User profile -->
+  <div class="sidebar__profile">
+    <div class="sidebar__avatar">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="40" fill="#e0e0e0"/>
+        <circle cx="40" cy="30" r="16" fill="#9e9e9e"/>
+        <ellipse cx="40" cy="72" rx="24" ry="18" fill="#9e9e9e"/>
+      </svg>
+    </div>
+    <p class="sidebar__user-name">Administrador</p>
+    <p class="sidebar__user-company">DATA CONSULTING</p>
+  </div>
+
+  <!-- Branch -->
+  <div class="sidebar__branch">
+    <svg class="sidebar__branch-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="3" width="7" height="7" rx="1" fill="#1a3a6b"/>
+      <rect x="14" y="3" width="7" height="7" rx="1" fill="#1a3a6b"/>
+      <rect x="3" y="14" width="7" height="7" rx="1" fill="#1a3a6b"/>
+      <rect x="14" y="14" width="7" height="7" rx="1" fill="#1a3a6b"/>
+    </svg>
+    <div class="sidebar__branch-info">
+      <span class="sidebar__branch-name">OF. TACNA</span>
+      <span class="sidebar__branch-type">SEDE</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar__nav">
+
+    <!-- Dashboard -->
+    <a class="sidebar__nav-item" routerLink="/dashboard" routerLinkActive="sidebar__nav-item--active">
+      <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/>
+        <rect x="13" y="3" width="8" height="8" rx="1.5" fill="currentColor"/>
+        <rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor"/>
+        <rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+
+    <!-- Almacenes -->
+    <div class="sidebar__group">
+      <button class="sidebar__nav-item sidebar__nav-item--group" (click)="toggleAlmacenes()">
+        <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Almacenes</span>
+        <span class="sidebar__toggle-icon">{{ almacenesExpanded() ? '−' : '+' }}</span>
+      </button>
+
+      @if (almacenesExpanded()) {
+        <div class="sidebar__submenu">
+          <a class="sidebar__submenu-item" routerLink="/almacenes/nota-pedido" routerLinkActive="sidebar__submenu-item--active">
+            Nota de pedido
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/nota-servicio" routerLinkActive="sidebar__submenu-item--active">
+            Nota de servicio
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/ingreso" routerLinkActive="sidebar__submenu-item--active">
+            Ingreso de almacén
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/salida" routerLinkActive="sidebar__submenu-item--active">
+            Salida de almacén
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/stocks" routerLinkActive="sidebar__submenu-item--active">
+            Stocks
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/reporte-kardex" routerLinkActive="sidebar__submenu-item--active">
+            Reporte Kárdex
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/toma-inventario" routerLinkActive="sidebar__submenu-item--active">
+            Toma de inventario
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/trazabilidad/reporte" routerLinkActive="sidebar__submenu-item--active">
+            Reporte de trazabilidad
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/trazabilidad-lotes" routerLinkActive="sidebar__submenu-item--active">
+            Trazabilidad productiva de lotes
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/almacenes/despachos" routerLinkActive="sidebar__submenu-item--active">
+            Despachos
+          </a>
+        </div>
+      }
+    </div>
+
+    <!-- Mantenimiento -->
+    <div class="sidebar__group">
+      <button class="sidebar__nav-item sidebar__nav-item--group" (click)="toggleMantenimiento()">
+        <svg class="sidebar__nav-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Mantenimiento</span>
+        <span class="sidebar__toggle-icon">{{ mantenimientoExpanded() ? '−' : '+' }}</span>
+      </button>
+
+      @if (mantenimientoExpanded()) {
+        <div class="sidebar__submenu">
+          <a class="sidebar__submenu-item" routerLink="/mantenimiento/productos" routerLinkActive="sidebar__submenu-item--active">
+            Productos
+          </a>
+          <a class="sidebar__submenu-item" routerLink="/mantenimiento/categorias" routerLinkActive="sidebar__submenu-item--active">
+            Categorías
+          </a>
+        </div>
+      }
+    </div>
+
+  </nav>
+</aside>
